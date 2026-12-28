@@ -16,15 +16,13 @@ export default function Index() {
   }, []);
 
   const mathSymbols = ["π", "∞", "√", "Σ", "∫", "≈", "×", "÷", "±", "≠", "≤", "≥", "∂", "α", "θ", "β", "γ", "Δ", "λ", "μ"];
-  const floatingSymbols = Array.from({ length: 100 }, (_, index) => ({
+  const floatingSymbols = Array.from({ length: 180 }, (_, index) => ({
     symbol: mathSymbols[index % mathSymbols.length],
-    x: (index * 137) % 1140 + 20,
-    y: (index * 83) % 740 + 30,
-    size: 26 + ((index * 11) % 30),
-    opacity: 0.22 + ((index * 7) % 17) / 100,
+    x: 4 + (index % 12) * 8,
+    y: 3 + Math.floor(index / 12) * 6.5,
+    opacity: 0.2 + ((index * 7) % 17) / 100,
     color: index % 2 === 0 ? "#d4af37" : "#005d9f",
-    delay: -((index * 13) % 90) / 10,
-    duration: 5 + ((index * 17) % 50) / 10,
+    delay: -((index * 13) % 80) / 10,
   }));
 
   useEffect(() => {
@@ -54,26 +52,10 @@ export default function Index() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-white relative overflow-hidden">
+    <div className="min-h-screen relative overflow-hidden" style={{ backgroundColor: "#f0f7ff" }}>
       <style>{`
-        @keyframes float1 { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-20px); } }
-        @keyframes float2 { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-30px); } }
-        @keyframes float3 { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-25px); } }
-        .math-symbol { animation: float1 6s ease-in-out infinite; }
-        .math-symbol:nth-child(2) { animation: float2 8s ease-in-out infinite; animation-delay: 1s; }
-        .math-symbol:nth-child(3) { animation: float3 7s ease-in-out infinite; animation-delay: 2s; }
-        .math-symbol:nth-child(4) { animation: float1 7s ease-in-out infinite; animation-delay: 0.5s; }
-        .math-symbol:nth-child(5) { animation: float2 6s ease-in-out infinite; animation-delay: 1.5s; }
-        .math-symbol:nth-child(6) { animation: float3 8s ease-in-out infinite; animation-delay: 2.5s; }
-        .math-symbol:nth-child(7) { animation: float1 9s ease-in-out infinite; animation-delay: 1.2s; }
-        .math-symbol:nth-child(8) { animation: float2 7s ease-in-out infinite; animation-delay: 2.8s; }
-        .math-symbol:nth-child(9) { animation: float3 8.5s ease-in-out infinite; animation-delay: 0.8s; }
-        .math-symbol:nth-child(10) { animation: float1 6.5s ease-in-out infinite; animation-delay: 2.2s; }
-        .math-symbol:nth-child(11) { animation: float2 7.5s ease-in-out infinite; animation-delay: 1.8s; }
-        .math-symbol:nth-child(12) { animation: float3 8s ease-in-out infinite; animation-delay: 0.3s; }
-        .math-symbol:nth-child(13) { animation: float1 6.8s ease-in-out infinite; animation-delay: 2.1s; }
-        .math-symbol:nth-child(14) { animation: float2 7.8s ease-in-out infinite; animation-delay: 1.6s; }
-        .math-symbol:nth-child(15) { animation: float3 9.2s ease-in-out infinite; animation-delay: 2.4s; }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-64px); } }
+        .math-symbol { animation: float 8s ease-in-out infinite; }
       `}</style>
       {/* Header */}
       <nav className="sticky top-0 z-50 shadow-lg transition-shadow duration-500" style={{ backgroundColor: "#005d9f" }}>
@@ -148,9 +130,29 @@ export default function Index() {
         </div>
       </nav>
 
+      <main className="relative isolate overflow-hidden" style={{ backgroundColor: "#f0f7ff" }}>
+        <div className="absolute inset-0 z-10 pointer-events-none overflow-hidden" aria-hidden="true">
+          {floatingSymbols.map((item, index) => (
+            <span
+              key={`${item.symbol}-${index}`}
+              className="math-symbol absolute select-none"
+              style={{
+                left: `${item.x}%`,
+                top: `${item.y}%`,
+                color: item.color,
+                opacity: item.opacity,
+                fontSize: "clamp(12px, 2vw, 25px)",
+                animationDelay: `${item.delay}s`,
+              }}
+            >
+              {item.symbol}
+            </span>
+          ))}
+        </div>
+
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-sky-50 via-blue-50 to-white py-24 px-4 sm:px-6 lg:px-8 motion-fade">
-        <div className="max-w-4xl mx-auto text-center motion-rise">
+      <section className="relative py-24 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto text-center motion-rise relative z-20">
           <h1 className="text-4xl sm:text-6xl font-bold mb-6 leading-tight" style={{ color: "#005d9f" }}>
             Where Dreams Take Flight
           </h1>
@@ -181,29 +183,8 @@ export default function Index() {
       </section>
 
       {/* Mission and Vision Section */}
-      <section id="about" className="scroll-mt-8 py-24 px-4 sm:px-8 lg:px-12 bg-white relative overflow-hidden motion-fade">
-        {/* Floating Math Symbols for this section */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" aria-hidden="true">
-            {floatingSymbols.map((item, index) => (
-              <text
-                key={`${item.symbol}-${index}`}
-                x={item.x}
-                y={item.y}
-                className="math-symbol"
-                fontSize={item.size}
-                fill={item.color}
-                opacity={item.opacity}
-                fontFamily="Georgia, serif"
-                style={{ animationDelay: `${item.delay}s`, animationDuration: `${item.duration}s` }}
-              >
-                {item.symbol}
-              </text>
-            ))}
-          </svg>
-        </div>
-
-        <div className="max-w-7xl mx-auto relative z-10">
+      <section id="about" className="scroll-mt-8 py-24 px-4 sm:px-8 lg:px-12 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto relative z-20 motion-fade">
           <div className="grid md:grid-cols-2 gap-8 lg:gap-16">
             {/* Vision Card */}
             <div
@@ -212,8 +193,7 @@ export default function Index() {
                 visibleSections.vision
                   ? "opacity-100 translate-y-0 border-yellow-400"
                   : "opacity-0 translate-y-12 border-blue-200"
-              }`}
-              style={{ backgroundColor: "#f0f7ff" }}
+              } bg-white/45 backdrop-blur-sm`}
             >
               <div className="flex items-center gap-3 mb-4">
                 <div className="p-3 bg-yellow-400 rounded-lg">
@@ -235,8 +215,7 @@ export default function Index() {
                 visibleSections.mission
                   ? "opacity-100 translate-y-0 border-yellow-400"
                   : "opacity-0 translate-y-12 border-blue-200"
-              }`}
-              style={{ backgroundColor: "#f0f7ff" }}
+              } bg-white/45 backdrop-blur-sm`}
             >
               <div className="flex items-center gap-3 mb-4">
                 <div className="p-3 bg-yellow-400 rounded-lg">
@@ -255,8 +234,8 @@ export default function Index() {
       </section>
 
       {/* Services Section */}
-      <section className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-white motion-fade">
-        <div className="max-w-6xl mx-auto">
+      <section className="py-24 px-4 sm:px-6 lg:px-8 relative">
+        <div className="max-w-6xl mx-auto relative z-20 motion-fade">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold mb-4" style={{ color: "#005d9f" }}>
               Our Services
@@ -312,6 +291,7 @@ export default function Index() {
           </div>
         </div>
       </section>
+      </main>
 
       {/* Footer */}
       <footer id="contact" className="scroll-mt-8 bg-slate-900 text-slate-300 py-16 px-4 sm:px-6 lg:px-8 motion-fade">
@@ -339,21 +319,21 @@ export default function Index() {
                 <div>
                   <p className="text-slate-400 text-sm mb-1">Inquiry</p>
                   <a
-                    href="https://wa.me/923456684112"
+                    href="https://wa.me/923471126112"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-yellow-400 hover:text-yellow-300 transition text-sm font-semibold"
                   >
-                    03456684112
+                    0347 1126112
                   </a>
                 </div>
                 <div>
                   <p className="text-slate-400 text-sm mb-1">Email</p>
                   <a
-                    href="mailto:sahilsarfraz@gmail.com"
+                    href="mailto:parwaazeilm@gmail.com"
                     className="text-yellow-400 hover:text-yellow-300 transition text-sm font-semibold"
                   >
-                    sahilsarfraz@gmail.com
+                    parwaazeilm@gmail.com
                   </a>
                 </div>
               </div>
